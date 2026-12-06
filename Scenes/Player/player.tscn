@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://dwpw5kjh6oyol"]
+
+[ext_resource type="Script" uid="uid://babvytl2cgqbc" path="res://Scripts/Player/player.gd" id="1_uvnfx"]
+[ext_resource type="Texture2D" uid="uid://dd7xkampy45lk" path="res://Assets/roland.png" id="2_a3d8c"]
+[ext_resource type="Script" uid="uid://deu1fbjoa7y0g" path="res://Scripts/Player/walk.gd" id="3_dd0ac"]
+[ext_resource type="Script" uid="uid://crlu6h8blr3qw" path="res://Scripts/Player/jump.gd" id="4_0u5uq"]
+[ext_resource type="Script" uid="uid://bdprq41gaddt3" path="res://Scripts/Player/slide.gd" id="5_jlvik"]
+[ext_resource type="Script" uid="uid://b2825q5sysph6" path="res://Scripts/Player/wall.gd" id="6_gk6dx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xpcdj"]
+atlas = ExtResource("2_a3d8c")
+region = Rect2(0, 0, 281, 214)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yeiif"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xpcdj")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yeiif"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a3d8c"]
+size = Vector2(20, 9)
+
+[node name="Player" type="CharacterBody2D" unique_id=319881048 groups=["player"]]
+script = ExtResource("1_uvnfx")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=393308332]
+scale = Vector2(0.1, 0.1)
+sprite_frames = SubResource("SpriteFrames_yeiif")
+
+[node name="Coll" type="CollisionShape2D" parent="." unique_id=1594202862]
+shape = SubResource("RectangleShape2D_yeiif")
+
+[node name="Coll2" type="CollisionShape2D" parent="." unique_id=1094661445]
+position = Vector2(0, 5.5)
+shape = SubResource("RectangleShape2D_a3d8c")
+debug_color = Color(0, 1, 0.69803923, 0.41960785)
+
+[node name="JumpBufferTimer" type="Timer" parent="." unique_id=1660985587]
+wait_time = 0.1
+one_shot = true
+
+[node name="CoyoteTimer" type="Timer" parent="." unique_id=1358954118]
+one_shot = true
+
+[node name="poo" type="RayCast2D" parent="." unique_id=546071162]
+target_position = Vector2(0, -18)
+hit_from_inside = true
+
+[node name="wall1" type="RayCast2D" parent="." unique_id=1200226606]
+target_position = Vector2(-16, 0)
+hit_from_inside = true
+
+[node name="wall2" type="RayCast2D" parent="." unique_id=844486559]
+target_position = Vector2(16, 0)
+hit_from_inside = true
+
+[node name="Comps" type="Node" parent="." unique_id=484355567]
+
+[node name="walk" type="Node" parent="Comps" unique_id=1185872563]
+script = ExtResource("3_dd0ac")
+
+[node name="jump" type="Node" parent="Comps" unique_id=840964337]
+script = ExtResource("4_0u5uq")
+
+[node name="slide" type="Node" parent="Comps" unique_id=1783481322]
+script = ExtResource("5_jlvik")
+
+[node name="wall" type="Node" parent="Comps" unique_id=501921553]
+script = ExtResource("6_gk6dx")

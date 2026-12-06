@@ -1,0 +1,106 @@
+extends CharacterBody2D
+
+## VARIABLE DECLARATION
+
+var STATS = {
+	1: {
+		"spd": 700,
+		"jmp": -650,
+		"fric": 0.7,
+		"accel": 0.5,
+		"stomp": 800,
+		"bash": 1000,
+		"walljump_vel": Vector2(1000, -600),
+		"spd_base": 700
+	},
+
+}
+
+# owner.STATS[owner.pchar]["spd"]  (FOR REFERENCE)
+
+
+@export var grav = 2500
+var grav_ = 2500
+@export var wall_grav = 300
+@export var slope_jump = 700
+@export var max_fall = 1000
+
+var current_fric
+var drifting = false
+var pchar = 1
+var controllable = true
+var jumping = false
+var wall_sliding = false
+var hit_the_ground = false
+var wallrun = false
+var crouching = false
+var stomping = false
+var diving = false
+var y_velo_store = 0.0
+var bhopping = false
+var sliding = false
+var coyote = false  # Track whether we're in coyote time or not
+var last_floor = false  # Last frame's on-floor state
+
+@onready var wall1 = $wall1
+@onready var wall2 = $wall2
+@onready var sprite = $Sprite
+@onready var coll = $Coll
+@onready var poo = $poo
+@onready var jbtimer = $JumpBufferTimer
+@onready var coyotetimer = $CoyoteTimer
+
+
+## MAIN SCRIPT
+
+func _ready() -> void:
+	controllable = true
+	
+
+func _physics_process(delta: float) -> void:
+
+
+
+	# Add the gravity.
+	if not is_on_floor():
+		if velocity.y < max_fall: # Maximum fall limit. Loops back to 1000 if it hits the limit.
+			velocity.y += grav * delta
+		else:
+			velocity.y = 1000
+	else:
+		jumping = false
+		stomping = false
+		diving = false
+		bhopping = false
+		
+
+	if Input.is_action_pressed("down") and !$poo.is_colliding() and is_on_floor() and !is_on_wall():
+		# Crouching so he can smell the piss and shit on the floor
+		crouching = true
+		coll.disabled = true
+	else:
+		if !$poo.is_colliding():
+			#$CrouchTimer.start()
+			crouching = false
+			coll.disabled = false
+	
+
+	$Comps/walk.walk()
+	$Comps/jump.jump()
+	$Comps/slide.slide(delta)
+	$Comps/wall.wall(delta)
+	#$Comps/anim.anim(delta)
+	#$Comps/bash.bash(delta)
+	
+	move_and_slide()
+	last_floor = is_on_floor()
+	y_velo_store = velocity.y
+	
+	#if (velocity.x > 500 or velocity.x < -500):# and is_on_floor():
+		#$RunPart.emitting = true
+	#else:
+		#$RunPart.emitting = false
+	
+	
+func _on_coyote_timer_timeout():
+	coyote = false

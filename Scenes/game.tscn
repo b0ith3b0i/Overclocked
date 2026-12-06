@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bkuvfub7gu1y3"]
+
+[ext_resource type="Script" uid="uid://bjbbv7y2d57yr" path="res://Scripts/Classes/game.gd" id="1_ebmjs"]
+[ext_resource type="PackedScene" uid="uid://dwpw5kjh6oyol" path="res://Scenes/Player/player.tscn" id="2_qxrlw"]
+
+[node name="Game" type="Node2D" unique_id=1286095770]
+script = ExtResource("1_ebmjs")
+
+[node name="Player" parent="." unique_id=319881048 instance=ExtResource("2_qxrlw")]
