@@ -6,11 +6,11 @@ var STATS = {
 	1: {
 		"spd": 700,
 		"jmp": -650,
-		"fric": 0.7,
-		"accel": 0.5,
+		"fric": 0.2,
+		"accel": 0.1,
 		"stomp": 800,
 		"bash": 1000,
-		"walljump_vel": Vector2(1000, -600),
+		"walljump_vel": Vector2(2000, -1000),
 		"spd_base": 700
 	},
 

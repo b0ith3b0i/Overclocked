@@ -4,7 +4,7 @@ extends Node
 func walk():
 	# Get the input direction and handle the movement/deceleration.
 	var dir = Input.get_axis("left", "right")
-	if !owner.is_on_ceiling() and owner.sliding == false:
+	if !owner.is_on_ceiling():# and owner.sliding == false:
 		if dir != 0:
 			owner.velocity.x = lerp(owner.velocity.x, dir * owner.STATS[owner.pchar]["spd"], owner.STATS[owner.pchar]["accel"])
 		else:

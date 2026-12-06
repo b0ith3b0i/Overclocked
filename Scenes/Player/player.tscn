@@ -23,22 +23,25 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yeiif"]
+size = Vector2(22, 42)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a3d8c"]
-size = Vector2(20, 9)
+size = Vector2(22, 16)
 
 [node name="Player" type="CharacterBody2D" unique_id=319881048 groups=["player"]]
+floor_stop_on_slope = false
+floor_snap_length = 15.0
 script = ExtResource("1_uvnfx")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=393308332]
-scale = Vector2(0.1, 0.1)
+scale = Vector2(0.2, 0.2)
 sprite_frames = SubResource("SpriteFrames_yeiif")
 
 [node name="Coll" type="CollisionShape2D" parent="." unique_id=1594202862]
 shape = SubResource("RectangleShape2D_yeiif")
 
 [node name="Coll2" type="CollisionShape2D" parent="." unique_id=1094661445]
-position = Vector2(0, 5.5)
+position = Vector2(0, 13)
 shape = SubResource("RectangleShape2D_a3d8c")
 debug_color = Color(0, 1, 0.69803923, 0.41960785)
 
@@ -50,15 +53,15 @@ one_shot = true
 one_shot = true
 
 [node name="poo" type="RayCast2D" parent="." unique_id=546071162]
-target_position = Vector2(0, -18)
+target_position = Vector2(0, -28)
 hit_from_inside = true
 
 [node name="wall1" type="RayCast2D" parent="." unique_id=1200226606]
-target_position = Vector2(-16, 0)
+target_position = Vector2(-29, 0)
 hit_from_inside = true
 
 [node name="wall2" type="RayCast2D" parent="." unique_id=844486559]
-target_position = Vector2(16, 0)
+target_position = Vector2(28, 0)
 hit_from_inside = true
 
 [node name="Comps" type="Node" parent="." unique_id=484355567]
@@ -74,3 +77,10 @@ script = ExtResource("5_jlvik")
 
 [node name="wall" type="Node" parent="Comps" unique_id=501921553]
 script = ExtResource("6_gk6dx")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=55107997]
+zoom = Vector2(0.8, 0.8)
+position_smoothing_enabled = true
+rotation_smoothing_enabled = true
+editor_draw_limits = true
+editor_draw_drag_margin = true
