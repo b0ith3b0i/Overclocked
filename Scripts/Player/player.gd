@@ -1,3 +1,4 @@
+class_name player
 extends CharacterBody2D
 
 ## VARIABLE DECLARATION
@@ -24,7 +25,7 @@ var grav_ = 2500
 @export var wall_grav = 300
 @export var slope_jump = 700
 @export var max_fall = 1000
-@export var Bullet = preload("res://bullet.tscn")
+@export var Bullet = preload("res://Scenes/Gun/bullet.tscn")
 
 
 var current_fric
@@ -45,9 +46,9 @@ var coyote = false  # Track whether we're in coyote time or not
 var last_floor = false  # Last frame's on-floor state
 
 
-var fire_rate = 0.5 # How many times you can shoot per second
-var can_shoot: bool = true
-@export var bullet_speed_mult = 1.5 # How fast the bullet travels 
+var fire_rate = 0.5 # How many times you can shoot per second, this is a flat number that becomes the timer, not a multiplier
+var can_shoot: bool = true # Makes the time between shots work
+@export var bullet_speed_mult = 1.5 # How fast the bullet travels, the part i tried to use this for doesnt work yet
 
 
 @onready var wall1 = $wall1
@@ -109,10 +110,12 @@ func _physics_process(delta: float) -> void:
 	#Shooting
 	if Input.is_action_pressed("shoot"):
 		shoot()
-	#
+	
 func _on_coyote_timer_timeout():
 	coyote = false
 	
+## pew pew
+
 	# The shots dont follow the player very closely,
 	# Moving fast makes them feel like they desync rn
 func shoot():
@@ -120,11 +123,14 @@ func shoot():
 		return
 	can_shoot = false
 	
+	# Creates a clone of the bullet to shoot
 	var b = Bullet.instantiate()
 	get_tree().current_scene.add_child(b)
 	b.global_transform  = global_transform 
+	# Tried to add bullet speed and it just didnt work ill fix it later
 	#b.global_transform = bullet_speed_mult
 	b.rotation = global_position.angle_to_point(get_global_mouse_position())
-
+	
+	# Adds a cooldown to shooting, the lower fire_rate is, the faster you can shoot, this is not a multiplier
 	await get_tree().create_timer(fire_rate).timeout
 	can_shoot = true

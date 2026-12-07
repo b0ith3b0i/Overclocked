@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://7ae170f5jt1i" path="res://Scripts/Classes/room.gd" id="1_ma0rt"]
 [ext_resource type="Texture2D" uid="uid://chmf2ksau3peb" path="res://Assets/tiles/tile_temp.png" id="2_4ivhp"]
+[ext_resource type="PackedScene" uid="uid://bw6lru1ovnl01" path="res://Scenes/Enemy/test_enemy.tscn" id="3_oy2j1"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_oy2j1"]
 texture = ExtResource("2_4ivhp")
@@ -81,3 +82,5 @@ offset_top = 254.0
 offset_right = 502.0
 offset_bottom = 277.0
 text = "my life is like a video game trying harsd to beat the tage"
+
+[node name="enemy" parent="." unique_id=993696964 instance=ExtResource("3_oy2j1")]

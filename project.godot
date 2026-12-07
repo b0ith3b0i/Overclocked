@@ -28,6 +28,17 @@ window/stretch/mode="viewport"
 window/stretch/aspect="ignore"
 window/stretch/scale_mode="integer"
 
+[file_customization]
+
+folder_colors={
+"res://Assets/": "red",
+"res://Audio/": "yellow",
+"res://Scenes/": "green",
+"res://Scenes/Enemy/": "red",
+"res://Scenes/Player/": "blue",
+"res://Scripts/": "blue"
+}
+
 [global_group]
 
 player=""

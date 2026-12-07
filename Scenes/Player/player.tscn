@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://dwpw5kjh6oyol"]
 
 [ext_resource type="Script" uid="uid://babvytl2cgqbc" path="res://Scripts/Player/player.gd" id="1_uvnfx"]
-[ext_resource type="Texture2D" uid="uid://dd7xkampy45lk" path="res://Assets/roland.png" id="2_a3d8c"]
+[ext_resource type="Texture2D" uid="uid://dd7xkampy45lk" path="res://Assets/Placeholder_Textures/Player/roland.png" id="2_a3d8c"]
 [ext_resource type="Script" uid="uid://deu1fbjoa7y0g" path="res://Scripts/Player/walk.gd" id="3_dd0ac"]
 [ext_resource type="Script" uid="uid://crlu6h8blr3qw" path="res://Scripts/Player/jump.gd" id="4_0u5uq"]
 [ext_resource type="Script" uid="uid://bdprq41gaddt3" path="res://Scripts/Player/slide.gd" id="5_jlvik"]
 [ext_resource type="Script" uid="uid://b2825q5sysph6" path="res://Scripts/Player/wall.gd" id="6_gk6dx"]
-[ext_resource type="Script" uid="uid://cqg7paqhie485" path="res://Scenes/Player/gun.gd" id="7_0u5uq"]
-[ext_resource type="Texture2D" uid="uid://dwgvo4c0h5lh2" path="res://gun_placeholder.png" id="8_jlvik"]
+[ext_resource type="Script" uid="uid://cqg7paqhie485" path="res://Scenes/Gun/gun.gd" id="7_0u5uq"]
+[ext_resource type="Texture2D" uid="uid://dwgvo4c0h5lh2" path="res://Assets/Placeholder_Textures/Gun/gun_placeholder.png" id="8_jlvik"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xpcdj"]
 atlas = ExtResource("2_a3d8c")

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://e2lnr6eft5ak"
-path="res://.godot/imported/overclocked.png-aa0d1041233f2a6ed1d0cdc6a6b5ca1e.ctex"
+uid="uid://dd7xkampy45lk"
+path="res://.godot/imported/roland.png-f15db720167fe57c2bcf57421ca4349d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/overclocked.png"
-dest_files=["res://.godot/imported/overclocked.png-aa0d1041233f2a6ed1d0cdc6a6b5ca1e.ctex"]
+source_file="res://Assets/Placeholder_Textures/Player/roland.png"
+dest_files=["res://.godot/imported/roland.png-f15db720167fe57c2bcf57421ca4349d.ctex"]
 
 [params]
 
