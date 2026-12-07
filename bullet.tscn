@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://d3nt3tip45bff"]
+
+[ext_resource type="Script" uid="uid://bgnbvebnmdq4a" path="res://bullet.gd" id="1_v7oki"]
+[ext_resource type="Texture2D" uid="uid://cmoi5v0nn5rmr" path="res://bullet_placeholder.png" id="2_v8qja"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yeiif"]
+
+[node name="bullet" type="Area2D" unique_id=185290421]
+script = ExtResource("1_v7oki")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=752205819]
+rotation = -1.5621301
+scale = Vector2(0.2510453, -0.3674896)
+shape = SubResource("CapsuleShape2D_yeiif")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=958634077]
+scale = Vector2(0.093209684, 0.113742)
+texture = ExtResource("2_v8qja")

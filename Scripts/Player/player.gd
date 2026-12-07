@@ -24,6 +24,8 @@ var grav_ = 2500
 @export var wall_grav = 300
 @export var slope_jump = 700
 @export var max_fall = 1000
+@export var Bullet = preload("res://bullet.tscn")
+
 
 var current_fric
 var drifting = false
@@ -42,6 +44,12 @@ var sliding = false
 var coyote = false  # Track whether we're in coyote time or not
 var last_floor = false  # Last frame's on-floor state
 
+
+var fire_rate = 0.5 # How many times you can shoot per second
+var can_shoot: bool = true
+@export var bullet_speed_mult = 1.5 # How fast the bullet travels 
+
+
 @onready var wall1 = $wall1
 @onready var wall2 = $wall2
 @onready var sprite = $Sprite
@@ -56,15 +64,11 @@ var last_floor = false  # Last frame's on-floor state
 func _ready() -> void:
 	controllable = true
 	
-
 func _physics_process(delta: float) -> void:
-
-
-
-	# Add the gravity.
+# Add the gravity.
 	if not is_on_floor():
-		if velocity.y < max_fall: # Maximum fall limit. Loops back to 1000 if it hits the limit.
-			velocity.y += grav * delta
+		if velocity.y < 1000: # Maximum fall limit. Loops back to 1000 if it hits the limit.
+			velocity.y += 2500 * delta
 		else:
 			velocity.y = 1000
 	else:
@@ -101,6 +105,26 @@ func _physics_process(delta: float) -> void:
 	#else:
 		#$RunPart.emitting = false
 	
-	
+
+	#Shooting
+	if Input.is_action_pressed("shoot"):
+		shoot()
+	#
 func _on_coyote_timer_timeout():
 	coyote = false
+	
+	# The shots dont follow the player very closely,
+	# Moving fast makes them feel like they desync rn
+func shoot():
+	if not can_shoot:
+		return
+	can_shoot = false
+	
+	var b = Bullet.instantiate()
+	get_tree().current_scene.add_child(b)
+	b.global_transform  = global_transform 
+	#b.global_transform = bullet_speed_mult
+	b.rotation = global_position.angle_to_point(get_global_mouse_position())
+
+	await get_tree().create_timer(fire_rate).timeout
+	can_shoot = true

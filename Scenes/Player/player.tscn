@@ -6,6 +6,8 @@
 [ext_resource type="Script" uid="uid://crlu6h8blr3qw" path="res://Scripts/Player/jump.gd" id="4_0u5uq"]
 [ext_resource type="Script" uid="uid://bdprq41gaddt3" path="res://Scripts/Player/slide.gd" id="5_jlvik"]
 [ext_resource type="Script" uid="uid://b2825q5sysph6" path="res://Scripts/Player/wall.gd" id="6_gk6dx"]
+[ext_resource type="Script" uid="uid://cqg7paqhie485" path="res://Scenes/Player/gun.gd" id="7_0u5uq"]
+[ext_resource type="Texture2D" uid="uid://dwgvo4c0h5lh2" path="res://gun_placeholder.png" id="8_jlvik"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xpcdj"]
 atlas = ExtResource("2_a3d8c")
@@ -27,6 +29,8 @@ size = Vector2(22, 42)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a3d8c"]
 size = Vector2(22, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vnn0b"]
 
 [node name="Player" type="CharacterBody2D" unique_id=319881048 groups=["player"]]
 floor_stop_on_slope = false
@@ -84,3 +88,22 @@ position_smoothing_enabled = true
 rotation_smoothing_enabled = true
 editor_draw_limits = true
 editor_draw_drag_margin = true
+
+[node name="gun" type="Area2D" parent="." unique_id=217938419]
+position = Vector2(3.8146973e-06, 2)
+rotation = -1.5707964
+scale = Vector2(1.8799986, 1)
+script = ExtResource("7_0u5uq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="gun" unique_id=536448371]
+shape = SubResource("RectangleShape2D_vnn0b")
+
+[node name="Muzzle" type="Marker2D" parent="gun" unique_id=91238396]
+position = Vector2(12.234052, -2.8093355e-06)
+rotation = 1.5707964
+scale = Vector2(1, 0.5319153)
+
+[node name="Sprite2D" type="Sprite2D" parent="gun" unique_id=622062706]
+rotation = 0.0003312128
+scale = Vector2(0.19154528, 0.59999967)
+texture = ExtResource("8_jlvik")
