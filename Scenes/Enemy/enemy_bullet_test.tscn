@@ -1,18 +1,18 @@
 [gd_scene format=3 uid="uid://c3yr0vfbt7v4p"]
 
 [ext_resource type="Script" uid="uid://cwxr40227idqo" path="res://enemy_bullet_test.gd" id="1_n02tk"]
-[ext_resource type="Texture2D" uid="uid://cmoi5v0nn5rmr" path="res://Assets/Placeholder_Textures/Gun/bullet_placeholder.png" id="2_0rkvk"]
+[ext_resource type="Texture2D" uid="uid://cwx1eso42gn52" path="res://Assets/Placeholder_Textures/Enemy/enemy_bullet_placeholder.png" id="2_n02tk"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kcfk7"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_c2cws"]
+radius = 3.1622777
 
 [node name="enemy_bullet_test" type="Area2D" unique_id=167154209]
 script = ExtResource("1_n02tk")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=878720969]
 rotation = -1.5621301
-scale = Vector2(0.2510453, -0.3674896)
-shape = SubResource("CapsuleShape2D_kcfk7")
+shape = SubResource("CircleShape2D_c2cws")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=758934480]
-scale = Vector2(0.093209684, 0.113742)
-texture = ExtResource("2_0rkvk")
+[node name="EnemyBulletPlaceholder" type="Sprite2D" parent="." unique_id=2004705468]
+scale = Vector2(0.22093023, 0.22093023)
+texture = ExtResource("2_n02tk")
