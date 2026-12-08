@@ -3,12 +3,12 @@ extends Area2D
 var angle 
 var max_distance = 0.1
 var mouse_position
-@export var player = "res://player.tscn"
-@export var object = "res://player.tscn"
+@onready var plyer = get_tree().get_first_node_in_group("player")
+@onready var object = get_tree().get_first_node_in_group("player")
 
 
 # Called when the node enters the scene tree for the first time.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	mouse_position = get_global_mouse_position()
 	var distance = global_position.distance_to(mouse_position) 
 	distance = clamp(distance, 0, max_distance)

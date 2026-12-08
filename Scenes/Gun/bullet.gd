@@ -2,7 +2,7 @@ extends Area2D
 @export var fire_rate = 10
 @export var damage = 1
 @export var count = 1
-@export var speed = 750
+@export var speed = 900
 
 pass
 func _physics_process(delta):

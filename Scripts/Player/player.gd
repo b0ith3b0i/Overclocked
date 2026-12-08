@@ -11,7 +11,7 @@ var STATS = {
 		"accel": 0.1,
 		"stomp": 800,
 		"bash": 1000,
-		"walljump_vel": Vector2(2000, -1000),
+		"walljump_vel": Vector2(3000, -1000),
 		"spd_base": 700
 	},
 

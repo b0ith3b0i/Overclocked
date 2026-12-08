@@ -3,7 +3,7 @@ extends Node
 const SLOPE_THRESHOLD_ANGLE = deg_to_rad(15)
 var dir = Input.get_axis("left", "right")
 
-func slide(delta: float):
+func slide(_delta: float):
 	if Input.is_action_pressed("down"):
 		# Slide
 		if owner.is_on_floor():#and owner.canbash == false:
