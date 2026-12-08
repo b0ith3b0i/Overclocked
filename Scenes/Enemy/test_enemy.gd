@@ -11,12 +11,19 @@ var angle_to_player
 @onready var plyer = get_tree().get_first_node_in_group("player")
 @export var enemy_can_shoot: bool = true
 @export var enemy_bullet = preload("res://Scenes/Enemy/enemy_bullet_test.tscn")
+@export var nearby_player = [Node2D]
+@export var player_in_sight: bool = false
 func _physics_process(delta: float) -> void:
 	# Add the gravity
 	if gravity:
 		if not is_on_floor():
 			velocity += get_gravity() * delta
-
+	# Try to retrive what entities are inside of the area
+	#nearby_player.get_overlapping_bodies()
+	#_on_enemy_vision_body_entered.call(Node2D)
+	
+func _ready() -> void:
+	$Timer.timeout.connect(_on_timer_timeout)	
 func take_damage(amount: int) -> void:
 	health -= amount
 
@@ -40,14 +47,36 @@ func shoot():
 	enemy_can_shoot = true
 
 ## This currently works, but the enemy doesnt stop shooting at you after you exit its view 
+## I need to make an array to get this to work but i dont have time rn
 func _on_enemy_vision_body_entered(body: Node2D) -> void:
+	#if nearby_player.overlaps_body():
+	## This triggers once, which is a problem
+	## WHILE LOOPS HERE CRASH THE ENTIRE ENGINE
 	if body.is_in_group("player"):
 		$Timer.wait_time = fire_rate
 		angle_to_player = global_position.angle_to_point(plyer.global_position)
-		$Timer.timeout.connect(_on_timer_timeout)
 		$Timer.start()
+		player_in_sight = true
+		print('it ran once')
+
+		if not body.is_in_group("player"):
+			print('other else')
+			player_in_sight = false
 	else:
+		print('else')
 		$Timer.stop()
+		player_in_sight = false
+func _on_enemy_vision_body_exited(body: Node2D) -> void:
+	if not body.is_in_group("player"):
+		$Timer.stop()
+		
+		player_in_sight = false
+		
 func _on_timer_timeout() -> void:
-	shoot()
+	if player_in_sight:
+		shoot()
+		print("shoot")
+		$Timer.stop()
+	else:
+		print('not shoot')
 	
