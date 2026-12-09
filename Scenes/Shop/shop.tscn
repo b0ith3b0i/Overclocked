@@ -39,6 +39,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -173.0
+offset_top = -122.0
+offset_right = -173.0
+offset_bottom = -122.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -83,11 +87,29 @@ layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 3
 
-[node name="upgrade_1_button" type="TextureButton" parent="HBoxContainer/upgrade_1_row/upgrade_1_container" unique_id=1415137401]
+[node name="upgrade_1_button" type="TextureButton" parent="HBoxContainer/upgrade_1_row/upgrade_1_container" unique_id=1415137401 node_paths=PackedStringArray("tooltip")]
 layout_mode = 2
 texture_normal = ExtResource("4_w8bjl")
 stretch_mode = 0
 script = ExtResource("5_kcc5r")
+tooltip = NodePath("Control")
+
+[node name="Control" type="Panel" parent="HBoxContainer/upgrade_1_row/upgrade_1_container/upgrade_1_button" unique_id=1845757953]
+layout_mode = 0
+offset_right = 104.0
+offset_bottom = 133.0
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/upgrade_1_row/upgrade_1_container/upgrade_1_button/Control" unique_id=1935970820]
+layout_mode = 0
+offset_right = 102.0
+offset_bottom = 136.0
+theme_override_font_sizes/font_size = 12
+text = "
+Increases your 
+fire rate slightly
+
+Upgrades"
 
 [node name="upgrade_2_row" type="VBoxContainer" parent="HBoxContainer" unique_id=391388691]
 layout_mode = 2
@@ -130,3 +152,7 @@ size_flags_vertical = 3
 layout_mode = 2
 texture_normal = ExtResource("8_oqg8q")
 stretch_mode = 0
+
+[connection signal="mouse_entered" from="HBoxContainer/upgrade_1_row/upgrade_1_container/upgrade_1_button" to="HBoxContainer/upgrade_1_row/upgrade_1_container/upgrade_1_button" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="HBoxContainer/upgrade_1_row/upgrade_1_container/upgrade_1_button" to="HBoxContainer/upgrade_1_row/upgrade_1_container/upgrade_1_button" method="_on_mouse_exited"]
+[connection signal="pressed" from="HBoxContainer/upgrade_1_row/upgrade_1_container/upgrade_1_button" to="HBoxContainer/upgrade_1_row/upgrade_1_container/upgrade_1_button" method="_on_pressed"]

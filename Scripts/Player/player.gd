@@ -27,7 +27,6 @@ var grav_ = 2500
 @export var max_fall = 1000
 @export var Bullet = preload("res://Scenes/Gun/bullet.tscn")
 
-
 var current_fric
 var drifting = false
 var pchar = 1
@@ -64,7 +63,8 @@ var can_shoot: bool = true # Makes the time between shots work
 
 func _ready() -> void:
 	controllable = true
-	
+	Globals.Player = self
+
 func _physics_process(delta: float) -> void:
 # Add the gravity.
 	if not is_on_floor():

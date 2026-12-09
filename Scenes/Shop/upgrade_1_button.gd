@@ -1,13 +1,24 @@
 extends TextureButton
 
+@export var tooltip: Node = null
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	if button_down:
-		print('click')
-	pass # Replace with function body.
+func _on_pressed() -> void:
+	if Globals.credits >= 150:
+		print('buy item')
+		Globals.credits -= 150
+	else:
+		print('yo broke ash')
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	if get_global_mouse_position().distance_to(self.global_position + (size/2)) < 50:
+		tooltip.visible = true
+	else:
+		tooltip.visible = false
+
+
+#func _on_mouse_entered() -> void:
+	#print("hds")
+	#
+#
+#func _on_mouse_exited() -> void:
+	#

@@ -31,4 +31,7 @@ shape = SubResource("RectangleShape2D_yeiif")
 
 [node name="Timer" type="Timer" parent="." unique_id=499012211]
 
+[node name="playerSightCast" type="RayCast2D" parent="." unique_id=1648969960]
+
 [connection signal="body_entered" from="enemy_vision" to="." method="_on_enemy_vision_body_entered"]
+[connection signal="body_exited" from="enemy_vision" to="." method="_on_enemy_vision_body_exited"]
