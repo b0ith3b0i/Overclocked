@@ -56,8 +56,10 @@ func _on_enemy_vision_body_entered(body: Node2D) -> void:
 		$Timer.wait_time = fire_rate
 		angle_to_player = global_position.angle_to_point(plyer.global_position)
 		$Timer.start()
-		player_in_sight = true
 		print('it ran once')
+		### This line is the problem
+		player_in_sight = true
+		
 	else:
 		print('else')
 		$Timer.stop()

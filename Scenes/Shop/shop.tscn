@@ -2,6 +2,13 @@
 
 [ext_resource type="Texture2D" uid="uid://bcmscqws7a780" path="res://Assets/Placeholder_Textures/Shop/placeholder_exit_icon.png" id="1_dqdqq"]
 [ext_resource type="Script" uid="uid://cj776dw4yvwj2" path="res://shop_text.gd" id="2_8dak6"]
+[ext_resource type="Script" uid="uid://dbhxulhdy67bc" path="res://Scenes/Shop/upgrade_1.gd" id="3_8dak6"]
+[ext_resource type="Texture2D" uid="uid://0rsfxmcyx3fx" path="res://Assets/Placeholder_Textures/Shop/upgrade_1_placeholder.png" id="4_w8bjl"]
+[ext_resource type="Script" uid="uid://bopbtmv7wk2w2" path="res://Scenes/Shop/upgrade_2.gd" id="5_fobo1"]
+[ext_resource type="Script" uid="uid://514nj53o4s31" path="res://Scenes/Shop/upgrade_1_button.gd" id="5_kcc5r"]
+[ext_resource type="Texture2D" uid="uid://ccrph667j5rvl" path="res://Assets/Placeholder_Textures/Shop/upgrade_3_placeholder.png" id="6_oqg8q"]
+[ext_resource type="Script" uid="uid://budgkmy3x1wk4" path="res://Scenes/Shop/upgrade_3.gd" id="7_kcc5r"]
+[ext_resource type="Texture2D" uid="uid://bsibtd5bpuesu" path="res://Assets/Placeholder_Textures/Shop/upgrade_2_placeholder.png" id="8_oqg8q"]
 
 [node name="shop" type="Control" unique_id=1210007389]
 layout_mode = 3
@@ -52,3 +59,74 @@ offset_right = 498.0
 offset_bottom = 88.0
 bbcode_enabled = true
 script = ExtResource("2_8dak6")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=378092053]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 50.0
+offset_right = 179.0
+offset_bottom = 179.0
+
+[node name="upgrade_1_row" type="VBoxContainer" parent="HBoxContainer" unique_id=2146395588]
+layout_mode = 2
+
+[node name="upgrade_1" type="RichTextLabel" parent="HBoxContainer/upgrade_1_row" unique_id=1956489294]
+self_modulate = Color(0, 0, 0, 1)
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+bbcode_enabled = true
+script = ExtResource("3_8dak6")
+
+[node name="upgrade_1_container" type="MarginContainer" parent="HBoxContainer/upgrade_1_row" unique_id=853996107]
+custom_minimum_size = Vector2(15, 20)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 3
+
+[node name="upgrade_1_button" type="TextureButton" parent="HBoxContainer/upgrade_1_row/upgrade_1_container" unique_id=1415137401]
+layout_mode = 2
+texture_normal = ExtResource("4_w8bjl")
+stretch_mode = 0
+script = ExtResource("5_kcc5r")
+
+[node name="upgrade_2_row" type="VBoxContainer" parent="HBoxContainer" unique_id=391388691]
+layout_mode = 2
+
+[node name="upgrade_2" type="RichTextLabel" parent="HBoxContainer/upgrade_2_row" unique_id=695082111]
+self_modulate = Color(0, 0, 0, 1)
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+bbcode_enabled = true
+script = ExtResource("5_fobo1")
+
+[node name="upgrade_2_container" type="MarginContainer" parent="HBoxContainer/upgrade_2_row" unique_id=1241244936]
+custom_minimum_size = Vector2(15, 20)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 3
+
+[node name="upgrade_2_button" type="TextureButton" parent="HBoxContainer/upgrade_2_row/upgrade_2_container" unique_id=1682044082]
+layout_mode = 2
+texture_normal = ExtResource("6_oqg8q")
+stretch_mode = 0
+
+[node name="upgrade_3_row" type="VBoxContainer" parent="HBoxContainer" unique_id=1663910744]
+layout_mode = 2
+
+[node name="upgrade_3" type="RichTextLabel" parent="HBoxContainer/upgrade_3_row" unique_id=536139227]
+self_modulate = Color(0, 0, 0, 1)
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+bbcode_enabled = true
+script = ExtResource("7_kcc5r")
+
+[node name="upgrade_3_container" type="MarginContainer" parent="HBoxContainer/upgrade_3_row" unique_id=199084832]
+custom_minimum_size = Vector2(15, 20)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 3
+
+[node name="upgrade_3_button" type="TextureButton" parent="HBoxContainer/upgrade_3_row/upgrade_3_container" unique_id=799063062]
+layout_mode = 2
+texture_normal = ExtResource("8_oqg8q")
+stretch_mode = 0
