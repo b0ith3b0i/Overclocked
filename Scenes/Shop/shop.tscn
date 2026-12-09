@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://ckcb7ujqe2ulr"]
+
+[ext_resource type="Texture2D" uid="uid://bcmscqws7a780" path="res://Assets/Placeholder_Textures/Shop/placeholder_exit_icon.png" id="1_dqdqq"]
+[ext_resource type="Script" uid="uid://cj776dw4yvwj2" path="res://shop_text.gd" id="2_8dak6"]
+
+[node name="shop" type="Control" unique_id=1210007389]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=404330014]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=2129480226]
+layout_mode = 2
+
+[node name="Background" type="ColorRect" parent="MarginContainer/VBoxContainer" unique_id=568839757]
+custom_minimum_size = Vector2(300, 300)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Exit Button" type="MarginContainer" parent="MarginContainer/VBoxContainer/Background" unique_id=798949448]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/Background/Exit Button" unique_id=1174695573]
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+icon = ExtResource("1_dqdqq")
+expand_icon = true
+
+[node name="Shop Text" type="RichTextLabel" parent="." unique_id=514307094]
+self_modulate = Color(0, 0, 0, 1)
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 0
+offset_right = 498.0
+offset_bottom = 88.0
+bbcode_enabled = true
+script = ExtResource("2_8dak6")
