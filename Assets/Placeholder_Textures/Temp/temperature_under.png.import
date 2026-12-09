@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cscj4jeutdtri"
-path="res://.godot/imported/temperature_progress.png-1c12f434590397d57b3892d23df5b4e0.ctex"
+uid="uid://doxaat6hlm0da"
+path="res://.godot/imported/temperature_under.png-91c114fcd473cc153e0baff0fb9df502.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Placeholder_Textures/temperature_progress.png"
-dest_files=["res://.godot/imported/temperature_progress.png-1c12f434590397d57b3892d23df5b4e0.ctex"]
+source_file="res://Assets/Placeholder_Textures/Temp/temperature_under.png"
+dest_files=["res://.godot/imported/temperature_under.png-91c114fcd473cc153e0baff0fb9df502.ctex"]
 
 [params]
 

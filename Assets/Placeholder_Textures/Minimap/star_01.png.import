@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://doxaat6hlm0da"
-path="res://.godot/imported/temperature_under.png-f963fc18041d04b8af05773d51052bc8.ctex"
+uid="uid://ciyqv021brctq"
+path="res://.godot/imported/star_01.png-fd0a8daa96378f46aa8933c0915fd104.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Placeholder_Textures/temperature_under.png"
-dest_files=["res://.godot/imported/temperature_under.png-f963fc18041d04b8af05773d51052bc8.ctex"]
+source_file="res://Assets/Placeholder_Textures/Minimap/star_01.png"
+dest_files=["res://.godot/imported/star_01.png-fd0a8daa96378f46aa8933c0915fd104.ctex"]
 
 [params]
 

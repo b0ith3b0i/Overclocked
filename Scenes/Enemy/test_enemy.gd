@@ -50,7 +50,7 @@ func shoot():
 ## I need to make an array to get this to work but i dont have time rn
 func _on_enemy_vision_body_entered(body: Node2D) -> void:
 	#if nearby_player.overlaps_body():
-	## This triggers once, which is a problem
+	## This triggers once, and keeps player in sight true forever which is a problem
 	## WHILE LOOPS HERE CRASH THE ENTIRE ENGINE
 	if body.is_in_group("player"):
 		$Timer.wait_time = fire_rate
@@ -58,25 +58,25 @@ func _on_enemy_vision_body_entered(body: Node2D) -> void:
 		$Timer.start()
 		player_in_sight = true
 		print('it ran once')
-
-		if not body.is_in_group("player"):
-			print('other else')
-			player_in_sight = false
 	else:
 		print('else')
 		$Timer.stop()
 		player_in_sight = false
-func _on_enemy_vision_body_exited(body: Node2D) -> void:
-	if not body.is_in_group("player"):
-		$Timer.stop()
 		
+func _on_enemy_vision_body_exited(body: Node2D) -> void:
+	if body.is_in_group("player"):
+		$Timer.stop()
 		player_in_sight = false
 		
 func _on_timer_timeout() -> void:
 	if player_in_sight:
 		shoot()
 		print("shoot")
-		$Timer.stop()
+		
+		if not player_in_sight:
+			$Timer.stop()
+			player_in_sight = false
+			return
 	else:
 		print('not shoot')
 	

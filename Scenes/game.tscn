@@ -3,9 +3,10 @@
 [ext_resource type="Script" uid="uid://bjbbv7y2d57yr" path="res://Scripts/Classes/game.gd" id="1_ebmjs"]
 [ext_resource type="PackedScene" uid="uid://dwpw5kjh6oyol" path="res://Scenes/Player/player.tscn" id="2_qxrlw"]
 [ext_resource type="AudioStream" uid="uid://b4opw8hef8mm3" path="res://Audio/OST/Game Over.mp3" id="3_wrm1d"]
-[ext_resource type="Texture2D" uid="uid://doxaat6hlm0da" path="res://Assets/Placeholder_Textures/temperature_under.png" id="4_wowpa"]
-[ext_resource type="Texture2D" uid="uid://cscj4jeutdtri" path="res://Assets/Placeholder_Textures/temperature_progress.png" id="5_i6g32"]
+[ext_resource type="Texture2D" uid="uid://doxaat6hlm0da" path="res://Assets/Placeholder_Textures/Temp/temperature_under.png" id="4_wowpa"]
+[ext_resource type="Texture2D" uid="uid://cscj4jeutdtri" path="res://Assets/Placeholder_Textures/Temp/temperature_progress.png" id="5_i6g32"]
 [ext_resource type="Script" uid="uid://l7guxsd0f51l" path="res://Scripts/temp.gd" id="6_i6g32"]
+[ext_resource type="Script" uid="uid://cscuq5px2m2vu" path="res://Scenes/rooms/sub_viewport.gd" id="7_1l0tm"]
 
 [node name="Game" type="Node2D" unique_id=1286095770]
 script = ExtResource("1_ebmjs")
@@ -25,3 +26,30 @@ fill_mode = 3
 texture_under = ExtResource("4_wowpa")
 texture_progress = ExtResource("5_i6g32")
 script = ExtResource("6_i6g32")
+
+[node name="Minimap" type="CanvasLayer" parent="." unique_id=643601050]
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="Minimap" unique_id=116167459]
+custom_maximum_size = Vector2(150, 150)
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_top = -300.0
+grow_horizontal = 0
+grow_vertical = 0
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="Minimap/SubViewportContainer" unique_id=550185132]
+handle_input_locally = false
+size = Vector2i(150, 150)
+render_target_update_mode = 4
+script = ExtResource("7_1l0tm")
+
+[node name="Camera2D" type="Camera2D" parent="Minimap/SubViewportContainer/SubViewport" unique_id=1822177706]
+
+[node name="Line2D" type="Line2D" parent="Minimap/SubViewportContainer" unique_id=1837549705]
+scale = Vector2(0.5, 0.5)
+points = PackedVector2Array(297, 1, 297, 307, -4, 307, -2, -1, 302, -1)
