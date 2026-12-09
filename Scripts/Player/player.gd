@@ -6,7 +6,7 @@ extends CharacterBody2D
 var STATS = {
 	1: {
 		"spd": 700,
-		"jmp": -650,
+		"jmp": -750,
 		"fric": 0.2,
 		"accel": 0.1,
 		"stomp": 800,

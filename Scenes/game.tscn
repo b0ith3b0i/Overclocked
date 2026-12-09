@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://bjbbv7y2d57yr" path="res://Scripts/Classes/game.gd" id="1_ebmjs"]
 [ext_resource type="PackedScene" uid="uid://dwpw5kjh6oyol" path="res://Scenes/Player/player.tscn" id="2_qxrlw"]
 [ext_resource type="AudioStream" uid="uid://b4opw8hef8mm3" path="res://Audio/OST/Game Over.mp3" id="3_wrm1d"]
+[ext_resource type="Texture2D" uid="uid://doxaat6hlm0da" path="res://Assets/Placeholder_Textures/temperature_under.png" id="4_wowpa"]
+[ext_resource type="Texture2D" uid="uid://cscj4jeutdtri" path="res://Assets/Placeholder_Textures/temperature_progress.png" id="5_i6g32"]
+[ext_resource type="Script" uid="uid://l7guxsd0f51l" path="res://Scripts/temp.gd" id="6_i6g32"]
 
 [node name="Game" type="Node2D" unique_id=1286095770]
 script = ExtResource("1_ebmjs")
@@ -12,3 +15,13 @@ script = ExtResource("1_ebmjs")
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=747255169]
 stream = ExtResource("3_wrm1d")
 autoplay = true
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=990539305]
+
+[node name="Temp" type="TextureProgressBar" parent="HUD" unique_id=1068695114]
+offset_right = 640.0
+offset_bottom = 482.0
+fill_mode = 3
+texture_under = ExtResource("4_wowpa")
+texture_progress = ExtResource("5_i6g32")
+script = ExtResource("6_i6g32")
