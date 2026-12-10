@@ -8,15 +8,24 @@
 [ext_resource type="Script" uid="uid://514nj53o4s31" path="res://Scenes/Shop/upgrade_1_button.gd" id="5_kcc5r"]
 [ext_resource type="Texture2D" uid="uid://ccrph667j5rvl" path="res://Assets/Placeholder_Textures/Shop/upgrade_3_placeholder.png" id="6_oqg8q"]
 [ext_resource type="Script" uid="uid://budgkmy3x1wk4" path="res://Scenes/Shop/upgrade_3.gd" id="7_kcc5r"]
+[ext_resource type="Script" uid="uid://s04deqvo01qn" path="res://Scenes/Shop/upgrade_2_button.gd" id="8_2t1f2"]
 [ext_resource type="Texture2D" uid="uid://bsibtd5bpuesu" path="res://Assets/Placeholder_Textures/Shop/upgrade_2_placeholder.png" id="8_oqg8q"]
+[ext_resource type="Script" uid="uid://bm3ex7xt82ix8" path="res://Scenes/Shop/upgrade_4.gd" id="10_wcnk8"]
 [ext_resource type="Texture2D" uid="uid://plj7e4ak6hxb" path="res://Assets/Placeholder_Textures/Game/icon.svg" id="10_xybqi"]
 [ext_resource type="Script" uid="uid://2ch1ec5lk453" path="res://Scenes/Shop/off_text.gd" id="11_cjwgl"]
+[ext_resource type="Script" uid="uid://fh276fsjbfbf" path="res://Scenes/Shop/upgrade_3_button.gd" id="11_t1yip"]
 [ext_resource type="Script" uid="uid://dt2no05xh5rwg" path="res://Scenes/Shop/def_tex.gd" id="12_fsgtm"]
+[ext_resource type="Script" uid="uid://bm41tqala2e3" path="res://Scenes/Shop/upgrade_4_button.gd" id="13_33sfn"]
 [ext_resource type="Script" uid="uid://ddpc7oxp3angk" path="res://Scenes/Shop/ecn_tex.gd" id="13_oha7t"]
 [ext_resource type="Script" uid="uid://chue4076p084b" path="res://Scenes/Shop/vir_text.gd" id="14_ps16d"]
 [ext_resource type="Script" uid="uid://c4e6pa57qfynx" path="res://Scenes/Shop/mov_tex.gd" id="15_m2v70"]
+[ext_resource type="Script" uid="uid://dni2aakb2d6j8" path="res://Scenes/Shop/off_tab.gd" id="15_t1yip"]
+[ext_resource type="Script" uid="uid://d2bhlrbeo2dqi" path="res://Scenes/Shop/def_tab.gd" id="17_33sfn"]
+[ext_resource type="Script" uid="uid://dk106heu678h7" path="res://Scenes/Shop/ecn_tab.gd" id="19_tknpo"]
+[ext_resource type="Script" uid="uid://bfx77g6o1xo2o" path="res://Scenes/Shop/vir_tab.gd" id="21_uvgt3"]
+[ext_resource type="Script" uid="uid://dlul1jj2jrre3" path="res://Scenes/Shop/mov_tab.gd" id="23_uvgt3"]
 
-[node name="shop" type="Control" unique_id=1210007389]
+[node name="Shop" type="Control" unique_id=1210007389]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -118,10 +127,10 @@ offset_right = 102.0
 offset_bottom = 136.0
 theme_override_font_sizes/font_size = 12
 text = "
+
 Increases your 
 fire rate slightly
-
-Upgrades"
+"
 
 [node name="upgrade_2_row" type="VBoxContainer" parent="Items_Container" unique_id=391388691]
 layout_mode = 2
@@ -139,10 +148,29 @@ layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 3
 
-[node name="upgrade_2_button" type="TextureButton" parent="Items_Container/upgrade_2_row/upgrade_2_container" unique_id=1682044082]
+[node name="upgrade_2_button" type="TextureButton" parent="Items_Container/upgrade_2_row/upgrade_2_container" unique_id=1682044082 node_paths=PackedStringArray("tooltip")]
 layout_mode = 2
 texture_normal = ExtResource("6_oqg8q")
 stretch_mode = 0
+script = ExtResource("8_2t1f2")
+tooltip = NodePath("Control")
+
+[node name="Control" type="Panel" parent="Items_Container/upgrade_2_row/upgrade_2_container/upgrade_2_button" unique_id=623401330]
+layout_mode = 0
+offset_right = 104.0
+offset_bottom = 133.0
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="Items_Container/upgrade_2_row/upgrade_2_container/upgrade_2_button/Control" unique_id=958840502]
+layout_mode = 0
+offset_right = 102.0
+offset_bottom = 136.0
+theme_override_font_sizes/font_size = 12
+text = "
+
+Increases your 
+damage slightly
+"
 
 [node name="upgrade_3_row" type="VBoxContainer" parent="Items_Container" unique_id=1663910744]
 layout_mode = 2
@@ -160,31 +188,70 @@ layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 3
 
-[node name="upgrade_3_button" type="TextureButton" parent="Items_Container/upgrade_3_row/upgrade_3_container" unique_id=799063062]
+[node name="upgrade_3_button" type="TextureButton" parent="Items_Container/upgrade_3_row/upgrade_3_container" unique_id=799063062 node_paths=PackedStringArray("tooltip")]
 layout_mode = 2
 texture_normal = ExtResource("8_oqg8q")
 stretch_mode = 0
+script = ExtResource("11_t1yip")
+tooltip = NodePath("Control")
 
-[node name="upgrade_3_row2" type="VBoxContainer" parent="Items_Container" unique_id=1264429190]
+[node name="Control" type="Panel" parent="Items_Container/upgrade_3_row/upgrade_3_container/upgrade_3_button" unique_id=426342567]
+layout_mode = 0
+offset_right = 104.0
+offset_bottom = 133.0
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="Items_Container/upgrade_3_row/upgrade_3_container/upgrade_3_button/Control" unique_id=2069435097]
+layout_mode = 0
+offset_right = 102.0
+offset_bottom = 136.0
+theme_override_font_sizes/font_size = 12
+text = "
+
+Increases the 
+size of 
+your projectiles
+"
+
+[node name="upgrade_4_row" type="VBoxContainer" parent="Items_Container" unique_id=1264429190]
 layout_mode = 2
 
-[node name="upgrade_3" type="RichTextLabel" parent="Items_Container/upgrade_3_row2" unique_id=686229323]
+[node name="upgrade_4" type="RichTextLabel" parent="Items_Container/upgrade_4_row" unique_id=686229323]
 self_modulate = Color(0, 0, 0, 1)
 custom_minimum_size = Vector2(25, 25)
 layout_mode = 2
 bbcode_enabled = true
-script = ExtResource("7_kcc5r")
+script = ExtResource("10_wcnk8")
 
-[node name="upgrade_3_container" type="MarginContainer" parent="Items_Container/upgrade_3_row2" unique_id=1350363167]
+[node name="upgrade_4_container" type="MarginContainer" parent="Items_Container/upgrade_4_row" unique_id=1350363167]
 custom_minimum_size = Vector2(15, 20)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 3
 
-[node name="upgrade_3_button" type="TextureButton" parent="Items_Container/upgrade_3_row2/upgrade_3_container" unique_id=1789703289]
+[node name="upgrade_4_button" type="TextureButton" parent="Items_Container/upgrade_4_row/upgrade_4_container" unique_id=1789703289 node_paths=PackedStringArray("tooltip")]
 layout_mode = 2
 texture_normal = ExtResource("8_oqg8q")
 stretch_mode = 0
+script = ExtResource("13_33sfn")
+tooltip = NodePath("Control")
+
+[node name="Control" type="Panel" parent="Items_Container/upgrade_4_row/upgrade_4_container/upgrade_4_button" unique_id=946115571]
+layout_mode = 0
+offset_right = 104.0
+offset_bottom = 133.0
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="Items_Container/upgrade_4_row/upgrade_4_container/upgrade_4_button/Control" unique_id=969387198]
+layout_mode = 0
+offset_right = 102.0
+offset_bottom = 136.0
+theme_override_font_sizes/font_size = 12
+text = "
+
+Increases the 
+speed your 
+projectiles travel"
 
 [node name="Tabs_Container" type="HBoxContainer" parent="." unique_id=1065501924]
 custom_minimum_size = Vector2(0, 100)
@@ -210,6 +277,7 @@ size_flags_horizontal = 0
 layout_mode = 2
 texture_normal = ExtResource("10_xybqi")
 stretch_mode = 3
+script = ExtResource("15_t1yip")
 
 [node name="off_text" type="RichTextLabel" parent="Tabs_Container/OFF" unique_id=1053306628]
 self_modulate = Color(0, 0, 0, 1)
@@ -230,6 +298,7 @@ size_flags_vertical = 3
 layout_mode = 2
 texture_normal = ExtResource("10_xybqi")
 stretch_mode = 3
+script = ExtResource("17_33sfn")
 
 [node name="def_tex" type="RichTextLabel" parent="Tabs_Container/DEF" unique_id=2056681394]
 self_modulate = Color(0, 0, 0, 1)
@@ -250,6 +319,7 @@ size_flags_vertical = 3
 layout_mode = 2
 texture_normal = ExtResource("10_xybqi")
 stretch_mode = 3
+script = ExtResource("19_tknpo")
 
 [node name="ecn_tex" type="RichTextLabel" parent="Tabs_Container/ECN" unique_id=60086564]
 self_modulate = Color(0, 0, 0, 1)
@@ -270,6 +340,7 @@ size_flags_vertical = 3
 layout_mode = 2
 texture_normal = ExtResource("10_xybqi")
 stretch_mode = 3
+script = ExtResource("21_uvgt3")
 
 [node name="vir_text" type="RichTextLabel" parent="Tabs_Container/VIR" unique_id=1035785448]
 self_modulate = Color(0, 0, 0, 1)
@@ -290,6 +361,7 @@ size_flags_vertical = 3
 layout_mode = 2
 texture_normal = ExtResource("10_xybqi")
 stretch_mode = 3
+script = ExtResource("23_uvgt3")
 
 [node name="mov_tex" type="RichTextLabel" parent="Tabs_Container/MOV" unique_id=1362312236]
 self_modulate = Color(0, 0, 0, 1)
@@ -311,3 +383,8 @@ color = Color(1, 0, 0, 1)
 [connection signal="mouse_entered" from="Items_Container/upgrade_1_row/upgrade_1_container/upgrade_1_button" to="Items_Container/upgrade_1_row/upgrade_1_container/upgrade_1_button" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="Items_Container/upgrade_1_row/upgrade_1_container/upgrade_1_button" to="Items_Container/upgrade_1_row/upgrade_1_container/upgrade_1_button" method="_on_mouse_exited"]
 [connection signal="pressed" from="Items_Container/upgrade_1_row/upgrade_1_container/upgrade_1_button" to="Items_Container/upgrade_1_row/upgrade_1_container/upgrade_1_button" method="_on_pressed"]
+[connection signal="pressed" from="Tabs_Container/OFF/off_tab" to="Tabs_Container/OFF/off_tab" method="_on_pressed"]
+[connection signal="pressed" from="Tabs_Container/DEF/def_tab" to="Shop Text" method="_on_pressed"]
+[connection signal="pressed" from="Tabs_Container/ECN/ecn_tab" to="Shop Text" method="_on_pressed"]
+[connection signal="pressed" from="Tabs_Container/VIR/vir_tab" to="Shop Text" method="_on_pressed"]
+[connection signal="pressed" from="Tabs_Container/MOV/mov_tab" to="Shop Text" method="_on_pressed"]

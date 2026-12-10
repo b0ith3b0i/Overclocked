@@ -12,3 +12,27 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 #func _process(delta: float) -> void:
 	#pass
+
+
+func _on_ecn_tab_pressed() -> void:
+	pass # Replace with function body.
+
+
+func _on_vir_tab_pressed() -> void:
+	pass # Replace with function body.
+
+
+func _on_mov_tab_pressed() -> void:
+	pass # Replace with function body.
+
+
+func _on_def_tab_pressed() -> void:
+	pass # Replace with function body.
+
+
+func _on_off_tab_pressed() -> void:
+	pass # Replace with function body.
+
+
+func _on_pressed() -> void:
+	pass # Replace with function body.
