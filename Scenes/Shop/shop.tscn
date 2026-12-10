@@ -9,6 +9,12 @@
 [ext_resource type="Texture2D" uid="uid://ccrph667j5rvl" path="res://Assets/Placeholder_Textures/Shop/upgrade_3_placeholder.png" id="6_oqg8q"]
 [ext_resource type="Script" uid="uid://budgkmy3x1wk4" path="res://Scenes/Shop/upgrade_3.gd" id="7_kcc5r"]
 [ext_resource type="Texture2D" uid="uid://bsibtd5bpuesu" path="res://Assets/Placeholder_Textures/Shop/upgrade_2_placeholder.png" id="8_oqg8q"]
+[ext_resource type="Texture2D" uid="uid://plj7e4ak6hxb" path="res://Assets/Placeholder_Textures/Game/icon.svg" id="10_xybqi"]
+[ext_resource type="Script" uid="uid://2ch1ec5lk453" path="res://Scenes/Shop/off_text.gd" id="11_cjwgl"]
+[ext_resource type="Script" uid="uid://dt2no05xh5rwg" path="res://Scenes/Shop/def_tex.gd" id="12_fsgtm"]
+[ext_resource type="Script" uid="uid://ddpc7oxp3angk" path="res://Scenes/Shop/ecn_tex.gd" id="13_oha7t"]
+[ext_resource type="Script" uid="uid://chue4076p084b" path="res://Scenes/Shop/vir_text.gd" id="14_ps16d"]
+[ext_resource type="Script" uid="uid://c4e6pa57qfynx" path="res://Scenes/Shop/mov_tex.gd" id="15_m2v70"]
 
 [node name="shop" type="Control" unique_id=1210007389]
 layout_mode = 3
@@ -39,10 +45,6 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -173.0
-offset_top = -122.0
-offset_right = -173.0
-offset_bottom = -122.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -59,48 +61,58 @@ expand_icon = true
 self_modulate = Color(0, 0, 0, 1)
 custom_minimum_size = Vector2(25, 25)
 layout_mode = 0
-offset_right = 498.0
-offset_bottom = 88.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 508.0
+offset_bottom = 98.0
 bbcode_enabled = true
 script = ExtResource("2_8dak6")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=378092053]
-layout_mode = 0
-offset_left = 50.0
-offset_top = 50.0
-offset_right = 179.0
-offset_bottom = 179.0
+[node name="Items_Container" type="HBoxContainer" parent="." unique_id=378092053]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -154.0
+offset_top = -64.5
+offset_right = 154.0
+offset_bottom = 64.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 40
 
-[node name="upgrade_1_row" type="VBoxContainer" parent="HBoxContainer" unique_id=2146395588]
+[node name="upgrade_1_row" type="VBoxContainer" parent="Items_Container" unique_id=2146395588]
 layout_mode = 2
 
-[node name="upgrade_1" type="RichTextLabel" parent="HBoxContainer/upgrade_1_row" unique_id=1956489294]
+[node name="upgrade_1" type="RichTextLabel" parent="Items_Container/upgrade_1_row" unique_id=1956489294]
 self_modulate = Color(0, 0, 0, 1)
 custom_minimum_size = Vector2(25, 25)
 layout_mode = 2
 bbcode_enabled = true
 script = ExtResource("3_8dak6")
 
-[node name="upgrade_1_container" type="MarginContainer" parent="HBoxContainer/upgrade_1_row" unique_id=853996107]
+[node name="upgrade_1_container" type="MarginContainer" parent="Items_Container/upgrade_1_row" unique_id=853996107]
 custom_minimum_size = Vector2(15, 20)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 3
 
-[node name="upgrade_1_button" type="TextureButton" parent="HBoxContainer/upgrade_1_row/upgrade_1_container" unique_id=1415137401 node_paths=PackedStringArray("tooltip")]
+[node name="upgrade_1_button" type="TextureButton" parent="Items_Container/upgrade_1_row/upgrade_1_container" unique_id=1415137401 node_paths=PackedStringArray("tooltip")]
 layout_mode = 2
 texture_normal = ExtResource("4_w8bjl")
 stretch_mode = 0
 script = ExtResource("5_kcc5r")
 tooltip = NodePath("Control")
 
-[node name="Control" type="Panel" parent="HBoxContainer/upgrade_1_row/upgrade_1_container/upgrade_1_button" unique_id=1845757953]
+[node name="Control" type="Panel" parent="Items_Container/upgrade_1_row/upgrade_1_container/upgrade_1_button" unique_id=1845757953]
 layout_mode = 0
 offset_right = 104.0
 offset_bottom = 133.0
 mouse_filter = 2
 
-[node name="Label" type="Label" parent="HBoxContainer/upgrade_1_row/upgrade_1_container/upgrade_1_button/Control" unique_id=1935970820]
+[node name="Label" type="Label" parent="Items_Container/upgrade_1_row/upgrade_1_container/upgrade_1_button/Control" unique_id=1935970820]
 layout_mode = 0
 offset_right = 102.0
 offset_bottom = 136.0
@@ -111,48 +123,191 @@ fire rate slightly
 
 Upgrades"
 
-[node name="upgrade_2_row" type="VBoxContainer" parent="HBoxContainer" unique_id=391388691]
+[node name="upgrade_2_row" type="VBoxContainer" parent="Items_Container" unique_id=391388691]
 layout_mode = 2
 
-[node name="upgrade_2" type="RichTextLabel" parent="HBoxContainer/upgrade_2_row" unique_id=695082111]
+[node name="upgrade_2" type="RichTextLabel" parent="Items_Container/upgrade_2_row" unique_id=695082111]
 self_modulate = Color(0, 0, 0, 1)
 custom_minimum_size = Vector2(25, 25)
 layout_mode = 2
 bbcode_enabled = true
 script = ExtResource("5_fobo1")
 
-[node name="upgrade_2_container" type="MarginContainer" parent="HBoxContainer/upgrade_2_row" unique_id=1241244936]
+[node name="upgrade_2_container" type="MarginContainer" parent="Items_Container/upgrade_2_row" unique_id=1241244936]
 custom_minimum_size = Vector2(15, 20)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 3
 
-[node name="upgrade_2_button" type="TextureButton" parent="HBoxContainer/upgrade_2_row/upgrade_2_container" unique_id=1682044082]
+[node name="upgrade_2_button" type="TextureButton" parent="Items_Container/upgrade_2_row/upgrade_2_container" unique_id=1682044082]
 layout_mode = 2
 texture_normal = ExtResource("6_oqg8q")
 stretch_mode = 0
 
-[node name="upgrade_3_row" type="VBoxContainer" parent="HBoxContainer" unique_id=1663910744]
+[node name="upgrade_3_row" type="VBoxContainer" parent="Items_Container" unique_id=1663910744]
 layout_mode = 2
 
-[node name="upgrade_3" type="RichTextLabel" parent="HBoxContainer/upgrade_3_row" unique_id=536139227]
+[node name="upgrade_3" type="RichTextLabel" parent="Items_Container/upgrade_3_row" unique_id=536139227]
 self_modulate = Color(0, 0, 0, 1)
 custom_minimum_size = Vector2(25, 25)
 layout_mode = 2
 bbcode_enabled = true
 script = ExtResource("7_kcc5r")
 
-[node name="upgrade_3_container" type="MarginContainer" parent="HBoxContainer/upgrade_3_row" unique_id=199084832]
+[node name="upgrade_3_container" type="MarginContainer" parent="Items_Container/upgrade_3_row" unique_id=199084832]
 custom_minimum_size = Vector2(15, 20)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 3
 
-[node name="upgrade_3_button" type="TextureButton" parent="HBoxContainer/upgrade_3_row/upgrade_3_container" unique_id=799063062]
+[node name="upgrade_3_button" type="TextureButton" parent="Items_Container/upgrade_3_row/upgrade_3_container" unique_id=799063062]
 layout_mode = 2
 texture_normal = ExtResource("8_oqg8q")
 stretch_mode = 0
 
-[connection signal="mouse_entered" from="HBoxContainer/upgrade_1_row/upgrade_1_container/upgrade_1_button" to="HBoxContainer/upgrade_1_row/upgrade_1_container/upgrade_1_button" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="HBoxContainer/upgrade_1_row/upgrade_1_container/upgrade_1_button" to="HBoxContainer/upgrade_1_row/upgrade_1_container/upgrade_1_button" method="_on_mouse_exited"]
-[connection signal="pressed" from="HBoxContainer/upgrade_1_row/upgrade_1_container/upgrade_1_button" to="HBoxContainer/upgrade_1_row/upgrade_1_container/upgrade_1_button" method="_on_pressed"]
+[node name="upgrade_3_row2" type="VBoxContainer" parent="Items_Container" unique_id=1264429190]
+layout_mode = 2
+
+[node name="upgrade_3" type="RichTextLabel" parent="Items_Container/upgrade_3_row2" unique_id=686229323]
+self_modulate = Color(0, 0, 0, 1)
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+bbcode_enabled = true
+script = ExtResource("7_kcc5r")
+
+[node name="upgrade_3_container" type="MarginContainer" parent="Items_Container/upgrade_3_row2" unique_id=1350363167]
+custom_minimum_size = Vector2(15, 20)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 3
+
+[node name="upgrade_3_button" type="TextureButton" parent="Items_Container/upgrade_3_row2/upgrade_3_container" unique_id=1789703289]
+layout_mode = 2
+texture_normal = ExtResource("8_oqg8q")
+stretch_mode = 0
+
+[node name="Tabs_Container" type="HBoxContainer" parent="." unique_id=1065501924]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 64.0
+offset_top = 121.00003
+offset_right = 104.0
+offset_bottom = 249.00003
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.75, 0.66)
+theme_override_constants/separation = 10
+
+[node name="OFF" type="MarginContainer" parent="Tabs_Container" unique_id=1620783564]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="off_tab" type="TextureButton" parent="Tabs_Container/OFF" unique_id=1257893191]
+layout_mode = 2
+texture_normal = ExtResource("10_xybqi")
+stretch_mode = 3
+
+[node name="off_text" type="RichTextLabel" parent="Tabs_Container/OFF" unique_id=1053306628]
+self_modulate = Color(0, 0, 0, 1)
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(25, 130)
+bbcode_enabled = true
+script = ExtResource("11_cjwgl")
+
+[node name="DEF" type="MarginContainer" parent="Tabs_Container" unique_id=1338599125]
+custom_minimum_size = Vector2(15, 20)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 3
+
+[node name="def_tab" type="TextureButton" parent="Tabs_Container/DEF" unique_id=571919177]
+layout_mode = 2
+texture_normal = ExtResource("10_xybqi")
+stretch_mode = 3
+
+[node name="def_tex" type="RichTextLabel" parent="Tabs_Container/DEF" unique_id=2056681394]
+self_modulate = Color(0, 0, 0, 1)
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(25, 130)
+bbcode_enabled = true
+script = ExtResource("12_fsgtm")
+
+[node name="ECN" type="MarginContainer" parent="Tabs_Container" unique_id=13758979]
+custom_minimum_size = Vector2(15, 20)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 3
+
+[node name="ecn_tab" type="TextureButton" parent="Tabs_Container/ECN" unique_id=2043137079]
+layout_mode = 2
+texture_normal = ExtResource("10_xybqi")
+stretch_mode = 3
+
+[node name="ecn_tex" type="RichTextLabel" parent="Tabs_Container/ECN" unique_id=60086564]
+self_modulate = Color(0, 0, 0, 1)
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(25, 130)
+bbcode_enabled = true
+script = ExtResource("13_oha7t")
+
+[node name="VIR" type="MarginContainer" parent="Tabs_Container" unique_id=1506025890]
+custom_minimum_size = Vector2(15, 20)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 3
+
+[node name="vir_tab" type="TextureButton" parent="Tabs_Container/VIR" unique_id=412895735]
+layout_mode = 2
+texture_normal = ExtResource("10_xybqi")
+stretch_mode = 3
+
+[node name="vir_text" type="RichTextLabel" parent="Tabs_Container/VIR" unique_id=1035785448]
+self_modulate = Color(0, 0, 0, 1)
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(25, 130)
+bbcode_enabled = true
+script = ExtResource("14_ps16d")
+
+[node name="MOV" type="MarginContainer" parent="Tabs_Container" unique_id=363521683]
+custom_minimum_size = Vector2(15, 20)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 3
+
+[node name="mov_tab" type="TextureButton" parent="Tabs_Container/MOV" unique_id=1671851201]
+layout_mode = 2
+texture_normal = ExtResource("10_xybqi")
+stretch_mode = 3
+
+[node name="mov_tex" type="RichTextLabel" parent="Tabs_Container/MOV" unique_id=1362312236]
+self_modulate = Color(0, 0, 0, 1)
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(25, 130)
+bbcode_enabled = true
+script = ExtResource("15_m2v70")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=237682409]
+layout_mode = 0
+offset_left = 544.0
+offset_top = 23.0
+offset_right = 584.0
+offset_bottom = 63.0
+color = Color(1, 0, 0, 1)
+
+[connection signal="mouse_entered" from="Items_Container/upgrade_1_row/upgrade_1_container/upgrade_1_button" to="Items_Container/upgrade_1_row/upgrade_1_container/upgrade_1_button" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Items_Container/upgrade_1_row/upgrade_1_container/upgrade_1_button" to="Items_Container/upgrade_1_row/upgrade_1_container/upgrade_1_button" method="_on_mouse_exited"]
+[connection signal="pressed" from="Items_Container/upgrade_1_row/upgrade_1_container/upgrade_1_button" to="Items_Container/upgrade_1_row/upgrade_1_container/upgrade_1_button" method="_on_pressed"]
