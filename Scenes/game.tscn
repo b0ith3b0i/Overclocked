@@ -24,6 +24,7 @@ autoplay = true
 [node name="Temp" type="TextureProgressBar" parent="HUD" unique_id=1068695114]
 offset_right = 640.0
 offset_bottom = 482.0
+mouse_filter = 2
 fill_mode = 3
 texture_under = ExtResource("4_wowpa")
 texture_progress = ExtResource("5_i6g32")

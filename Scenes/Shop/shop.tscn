@@ -27,6 +27,7 @@
 [ext_resource type="Script" uid="uid://bfx77g6o1xo2o" path="res://Scenes/Shop/vir_tab.gd" id="21_uvgt3"]
 [ext_resource type="Script" uid="uid://dlul1jj2jrre3" path="res://Scenes/Shop/mov_tab.gd" id="23_uvgt3"]
 [ext_resource type="Script" uid="uid://1rw5fhlmj6xp" path="res://Scenes/Shop/def_pannel.gd" id="27_rmhh8"]
+[ext_resource type="PackedScene" uid="uid://xkjb1irrhh15" path="res://Scenes/Shop/upgrade_button.tscn" id="27_v7wqc"]
 [ext_resource type="Script" uid="uid://dsxj6vgem357o" path="res://Scenes/Shop/ecn_pannel.gd" id="28_m7sb4"]
 [ext_resource type="Script" uid="uid://emhcuad18ggn" path="res://Scenes/Shop/vir_pannel.gd" id="29_e6de0"]
 [ext_resource type="Script" uid="uid://cqhw7mdw5u0ou" path="res://Scenes/Shop/mov_pannel.gd" id="30_kmjhl"]
@@ -235,7 +236,38 @@ offset_bottom = 355.0
 mouse_filter = 2
 script = ExtResource("15_n1lh6")
 
+[node name="Upgrade 1" type="HBoxContainer" parent="OFF Tab/OFF_Panel" unique_id=309109305]
+layout_mode = 0
+offset_left = 165.0
+offset_top = 1.0000002
+offset_right = 577.0
+offset_bottom = 130.0
+scale = Vector2(0.8, 0.8)
+
+[node name="Upgrade Button2" parent="OFF Tab/OFF_Panel/Upgrade 1" unique_id=1524276255 node_paths=PackedStringArray("NextLevelNode") instance=ExtResource("27_v7wqc")]
+layout_mode = 2
+texture_normal = ExtResource("6_oqg8q")
+Type = "Upgrade 2"
+NextLevelNode = NodePath("../Upgrade Button3")
+
+[node name="Upgrade Button1" parent="OFF Tab/OFF_Panel/Upgrade 1" unique_id=903512727 node_paths=PackedStringArray("NextLevelNode") instance=ExtResource("27_v7wqc")]
+layout_mode = 2
+NextLevelNode = NodePath("../Upgrade Button2")
+firstLevel = true
+
+[node name="Upgrade Button3" parent="OFF Tab/OFF_Panel/Upgrade 1" unique_id=115588641 node_paths=PackedStringArray("NextLevelNode") instance=ExtResource("27_v7wqc")]
+layout_mode = 2
+texture_normal = ExtResource("8_oqg8q")
+Type = "Upgrade 3"
+NextLevelNode = NodePath("../Upgrade Button4")
+
+[node name="Upgrade Button4" parent="OFF Tab/OFF_Panel/Upgrade 1" unique_id=147479487 instance=ExtResource("27_v7wqc")]
+layout_mode = 2
+texture_normal = ExtResource("8_oqg8q")
+Type = "Upgrade 3"
+
 [node name="Items_Container" type="HBoxContainer" parent="OFF Tab/OFF_Panel" unique_id=378092053]
+visible = false
 top_level = true
 layout_mode = 1
 anchors_preset = -1
@@ -417,12 +449,103 @@ projectiles travel"
 
 [node name="fairy" type="Sprite2D" parent="OFF Tab/OFF_Panel/Items_Container/upgrade_4_row" unique_id=865187403]
 
+[node name="Upgrade 2" type="HBoxContainer" parent="OFF Tab/OFF_Panel" unique_id=1777145052]
+layout_mode = 0
+offset_left = 165.0
+offset_top = 87.0
+offset_right = 577.0
+offset_bottom = 216.0
+scale = Vector2(0.8, 0.8)
+
+[node name="Upgrade Button2" parent="OFF Tab/OFF_Panel/Upgrade 2" unique_id=322115302 node_paths=PackedStringArray("NextLevelNode") instance=ExtResource("27_v7wqc")]
+layout_mode = 2
+texture_normal = ExtResource("6_oqg8q")
+Type = "Upgrade 2"
+NextLevelNode = NodePath("../Upgrade Button3")
+
+[node name="Upgrade Button1" parent="OFF Tab/OFF_Panel/Upgrade 2" unique_id=1697833732 node_paths=PackedStringArray("NextLevelNode") instance=ExtResource("27_v7wqc")]
+layout_mode = 2
+NextLevelNode = NodePath("../Upgrade Button2")
+firstLevel = true
+
+[node name="Upgrade Button3" parent="OFF Tab/OFF_Panel/Upgrade 2" unique_id=830894658 node_paths=PackedStringArray("NextLevelNode") instance=ExtResource("27_v7wqc")]
+layout_mode = 2
+texture_normal = ExtResource("8_oqg8q")
+Type = "Upgrade 3"
+NextLevelNode = NodePath("../Upgrade Button4")
+
+[node name="Upgrade Button4" parent="OFF Tab/OFF_Panel/Upgrade 2" unique_id=1302640116 instance=ExtResource("27_v7wqc")]
+layout_mode = 2
+texture_normal = ExtResource("8_oqg8q")
+Type = "Upgrade 3"
+
+[node name="Upgrade 3" type="HBoxContainer" parent="OFF Tab/OFF_Panel" unique_id=1383371108]
+layout_mode = 0
+offset_left = 165.0
+offset_top = 173.0
+offset_right = 577.0
+offset_bottom = 302.0
+scale = Vector2(0.8, 0.8)
+
+[node name="Upgrade Button2" parent="OFF Tab/OFF_Panel/Upgrade 3" unique_id=944234322 node_paths=PackedStringArray("NextLevelNode") instance=ExtResource("27_v7wqc")]
+layout_mode = 2
+texture_normal = ExtResource("6_oqg8q")
+Type = "Upgrade 2"
+NextLevelNode = NodePath("../Upgrade Button3")
+
+[node name="Upgrade Button1" parent="OFF Tab/OFF_Panel/Upgrade 3" unique_id=457627387 node_paths=PackedStringArray("NextLevelNode") instance=ExtResource("27_v7wqc")]
+layout_mode = 2
+NextLevelNode = NodePath("../Upgrade Button2")
+firstLevel = true
+
+[node name="Upgrade Button3" parent="OFF Tab/OFF_Panel/Upgrade 3" unique_id=2019411424 node_paths=PackedStringArray("NextLevelNode") instance=ExtResource("27_v7wqc")]
+layout_mode = 2
+texture_normal = ExtResource("8_oqg8q")
+Type = "Upgrade 3"
+NextLevelNode = NodePath("../Upgrade Button4")
+
+[node name="Upgrade Button4" parent="OFF Tab/OFF_Panel/Upgrade 3" unique_id=1984259610 instance=ExtResource("27_v7wqc")]
+layout_mode = 2
+texture_normal = ExtResource("8_oqg8q")
+Type = "Upgrade 3"
+
+[node name="Upgrade 4" type="HBoxContainer" parent="OFF Tab/OFF_Panel" unique_id=460462240]
+layout_mode = 0
+offset_left = 165.0
+offset_top = 256.0
+offset_right = 577.0
+offset_bottom = 385.0
+scale = Vector2(0.8, 0.8)
+
+[node name="Upgrade Button2" parent="OFF Tab/OFF_Panel/Upgrade 4" unique_id=2064412885 node_paths=PackedStringArray("NextLevelNode") instance=ExtResource("27_v7wqc")]
+layout_mode = 2
+texture_normal = ExtResource("6_oqg8q")
+Type = "Upgrade 2"
+NextLevelNode = NodePath("../Upgrade Button3")
+
+[node name="Upgrade Button1" parent="OFF Tab/OFF_Panel/Upgrade 4" unique_id=1824405648 node_paths=PackedStringArray("NextLevelNode") instance=ExtResource("27_v7wqc")]
+layout_mode = 2
+NextLevelNode = NodePath("../Upgrade Button2")
+firstLevel = true
+
+[node name="Upgrade Button3" parent="OFF Tab/OFF_Panel/Upgrade 4" unique_id=2025458952 node_paths=PackedStringArray("NextLevelNode") instance=ExtResource("27_v7wqc")]
+layout_mode = 2
+texture_normal = ExtResource("8_oqg8q")
+Type = "Upgrade 3"
+NextLevelNode = NodePath("../Upgrade Button4")
+
+[node name="Upgrade Button4" parent="OFF Tab/OFF_Panel/Upgrade 4" unique_id=1851401582 instance=ExtResource("27_v7wqc")]
+layout_mode = 2
+texture_normal = ExtResource("8_oqg8q")
+Type = "Upgrade 3"
+
 [node name="DEF Tab" type="Node" parent="." unique_id=260959482]
 
 [node name="DEF_Pannel" type="Panel" parent="DEF Tab" unique_id=899982847]
 visible = false
 offset_right = 638.0
 offset_bottom = 355.0
+mouse_filter = 2
 script = ExtResource("27_rmhh8")
 
 [node name="Items_Container" type="HBoxContainer" parent="DEF Tab/DEF_Pannel" unique_id=1628470909]
@@ -613,6 +736,7 @@ projectiles travel"
 visible = false
 offset_right = 638.0
 offset_bottom = 355.0
+mouse_filter = 2
 script = ExtResource("28_m7sb4")
 
 [node name="Items_Container" type="HBoxContainer" parent="ECN Tab/ECN_Pannel" unique_id=1567499371]
