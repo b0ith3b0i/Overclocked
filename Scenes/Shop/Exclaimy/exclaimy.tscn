@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bocnn85rmj0mb"]
+
+[ext_resource type="Script" uid="uid://dyktrvygi6q81" path="res://Scenes/Shop/Exclaimy/exclaimy.gd" id="1_k5jle"]
+[ext_resource type="Texture2D" uid="uid://blwxgt20vfjxo" path="res://Scenes/rooms/exclaimy_placeholder.png" id="2_2bat5"]
+[ext_resource type="PackedScene" uid="uid://0k63vxq25a15" path="res://Scenes/Shop/Exclaimy/interactable.tscn" id="3_jdonf"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yeiif"]
+radius = 34.0
+height = 84.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yeiif"]
+
+[node name="Exclaimy" type="Area2D" unique_id=1922489367]
+script = ExtResource("1_k5jle")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1253369207]
+shape = SubResource("CapsuleShape2D_yeiif")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1010293699]
+texture = ExtResource("2_2bat5")
+
+[node name="interactable" parent="." unique_id=1487760524 instance=ExtResource("3_jdonf")]
+interact_name = "Shop Opened"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interactable" unique_id=688173040]
+position = Vector2(0, -29)
+scale = Vector2(14.776158, 7.2550287)
+shape = SubResource("RectangleShape2D_yeiif")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2052506020]

@@ -7,6 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://cscj4jeutdtri" path="res://Assets/Placeholder_Textures/Temp/temperature_progress.png" id="5_i6g32"]
 [ext_resource type="Script" uid="uid://l7guxsd0f51l" path="res://Scripts/temp.gd" id="6_i6g32"]
 [ext_resource type="Script" uid="uid://cscuq5px2m2vu" path="res://Scenes/rooms/sub_viewport.gd" id="7_1l0tm"]
+[ext_resource type="Script" uid="uid://ckgwq0578fysn" path="res://Scenes/minimap.gd" id="7_h4fw4"]
+[ext_resource type="Texture2D" uid="uid://ciyqv021brctq" path="res://Assets/Placeholder_Textures/Minimap/star_01.png" id="8_v158k"]
 
 [node name="Game" type="Node2D" unique_id=1286095770]
 script = ExtResource("1_ebmjs")
@@ -28,28 +30,39 @@ texture_progress = ExtResource("5_i6g32")
 script = ExtResource("6_i6g32")
 
 [node name="Minimap" type="CanvasLayer" parent="." unique_id=643601050]
+script = ExtResource("7_h4fw4")
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="Minimap" unique_id=116167459]
-custom_maximum_size = Vector2(150, 150)
+custom_minimum_size = Vector2(128, 128)
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -300.0
-offset_top = -300.0
+offset_left = -136.0
+offset_top = -136.0
+offset_right = -8.0
+offset_bottom = -8.0
 grow_horizontal = 0
 grow_vertical = 0
 stretch = true
 
 [node name="SubViewport" type="SubViewport" parent="Minimap/SubViewportContainer" unique_id=550185132]
 handle_input_locally = false
-size = Vector2i(150, 150)
+size = Vector2i(128, 128)
 render_target_update_mode = 4
 script = ExtResource("7_1l0tm")
 
 [node name="Camera2D" type="Camera2D" parent="Minimap/SubViewportContainer/SubViewport" unique_id=1822177706]
+zoom = Vector2(0.025, 0.025)
 
 [node name="Line2D" type="Line2D" parent="Minimap/SubViewportContainer" unique_id=1837549705]
 scale = Vector2(0.5, 0.5)
-points = PackedVector2Array(297, 1, 297, 307, -4, 307, -2, -1, 302, -1)
+points = PackedVector2Array(256, 0, 256, 256, 0, 256, 0, 0)
+closed = true
+default_color = Color(0.63529414, 1, 1, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="Minimap/SubViewportContainer" unique_id=882181899]
+position = Vector2(64, 64)
+scale = Vector2(0.65, 0.67105263)
+texture = ExtResource("8_v158k")

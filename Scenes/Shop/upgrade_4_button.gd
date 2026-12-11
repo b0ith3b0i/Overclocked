@@ -9,7 +9,7 @@ func _on_pressed() -> void:
 	else:
 		print('yo broke ash')
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if get_global_mouse_position().distance_to(self.global_position + (size/2)) < 50:
 		tooltip.visible = true
 	else:

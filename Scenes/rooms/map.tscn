@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://chmf2ksau3peb" path="res://Assets/tiles/tile_temp.png" id="2_4ivhp"]
 [ext_resource type="PackedScene" uid="uid://bw6lru1ovnl01" path="res://Scenes/Enemy/test_enemy.tscn" id="3_oy2j1"]
 [ext_resource type="Script" uid="uid://btnnxojpvq2t0" path="res://Scripts/obj.gd" id="4_oy2j1"]
+[ext_resource type="PackedScene" uid="uid://bocnn85rmj0mb" path="res://Scenes/Shop/Exclaimy/exclaimy.tscn" id="5_771il"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_oy2j1"]
 texture = ExtResource("2_4ivhp")
@@ -78,7 +79,7 @@ tile_map_data = PackedByteArray("AAD//xcAAAAAAAAAAAD//xgAAAAAAAEAAAAAABcAAAABAAA
 tile_set = SubResource("TileSet_yeiif")
 
 [node name="0" type="Marker2D" parent="." unique_id=875345839]
-position = Vector2(-682, -223)
+position = Vector2(193, 322)
 
 [node name="Label" type="Label" parent="." unique_id=2029982475]
 offset_left = 71.0
@@ -162,6 +163,9 @@ offset_bottom = -1124.0
 text = "0.0"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Exclaimy" parent="." unique_id=1922489367 instance=ExtResource("5_771il")]
+position = Vector2(497, 323)
 
 [connection signal="body_entered" from="obj" to="obj" method="_on_body_entered"]
 [connection signal="body_entered" from="obj2" to="obj2" method="_on_body_entered"]

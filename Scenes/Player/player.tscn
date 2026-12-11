@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://b2825q5sysph6" path="res://Scripts/Player/wall.gd" id="6_gk6dx"]
 [ext_resource type="Script" uid="uid://cqg7paqhie485" path="res://Scenes/Gun/gun.gd" id="7_0u5uq"]
 [ext_resource type="Texture2D" uid="uid://dwgvo4c0h5lh2" path="res://Assets/Placeholder_Textures/Gun/gun_placeholder.png" id="8_jlvik"]
+[ext_resource type="PackedScene" uid="uid://bdjtoht0qx0os" path="res://Scenes/Shop/Exclaimy/interacting_component.tscn" id="9_gk6dx"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xpcdj"]
 atlas = ExtResource("2_a3d8c")
@@ -107,3 +108,6 @@ scale = Vector2(1, 0.5319153)
 rotation = 0.0003312128
 scale = Vector2(0.19154528, 0.59999967)
 texture = ExtResource("8_jlvik")
+
+[node name="InteractingComponent" parent="." unique_id=1951344100 instance=ExtResource("9_gk6dx")]
+visible = false
